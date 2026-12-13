@@ -1,6 +1,11 @@
-export default function Home() {
+import Banner from './ui/sections/Banner';
+
+function Home() {
   return (
-      <main className="w-full h-fit">
+      <div className="home-main w-full h-fit">
+        <section className="h-screen" id="banner">
+          <Banner />
+        </section>       
         <section className="h-screen" id="system-overview">
           <h2 className="text-4xl">System Overview</h2>
         </section>       
@@ -10,6 +15,8 @@ export default function Home() {
         <section className="h-screen" id="blog">
           <h2 className="text-4xl">Blog</h2>  
         </section>       
-      </main>
+      </div>
   );
 }
+
+export default Home;

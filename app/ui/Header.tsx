@@ -1,14 +1,15 @@
+import Navbar from "./Navbar";
+import PowerButton from "./PowerButton";
+
 export default function Header(): React.ReactNode {
     return(
-        <div className="w-full h-fit flex justify-between">
-            <div>
-                <h1>Kitsu</h1>
+        <header className="w-full h-fit flex justify-center items-center sticky top-0 bg-bone">
+            <nav className="flex justify-center pt-3">
+                <Navbar />
+            </nav>
+            <div className="fixed right-0 top-0">
+                <PowerButton />
             </div>
-            <div>
-                <button>
-                    Power
-                </button>
-            </div>
-        </div>
+        </header>
     );
 }
