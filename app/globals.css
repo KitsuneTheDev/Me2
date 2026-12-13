@@ -16,38 +16,35 @@
   --color-mediciblue: #417777;
   --color-palelemon: #fff59e;
   --color-isabella: #c3a55c;
+  --color-text: #171717;
 
   --text-page: 36px;
-  --spacing-page: 44px;
+  --text-page--line-height: 44px;
   --text-section: 32px;
-  --spacing-section: 40px;
+  --text-section--line-height: 40px;
   --text-card: 24px;
-  --spacing-card: 32px;
+  --text-card--line-height: 32px;
   --text-common: 16px;
-  --spacing-common: 24px;
+  --text-common--line-height: 24px;
   --text-support: 14px;
-  --spacing-support: 22px;
+  --text-support--line-height: 22px;
   --text-detail: 12px;
-  --spacing-detail: 20px;
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-
-  --font-w-xxb: 700;
-  --font-w-xb: 600;
-  --font-w-b: 500;
-  --font-w-r: 400;
-  --font-w-l: 300;
-  --font-w-xl: 200;
-  --font-w-xxl: 100;
+  --text-detail--line-height: 20px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+::-webkit-scrollbar{
+  width: 8px;
+  background-color: var(--color-background);
+  border-left: 1px solid var(--color-isabella);
+}
+
+::-webkit-scrollbar-thumb{
+  width: 4px;
+  background-color: #171717;
+  border-radius: 1rem;
 }
