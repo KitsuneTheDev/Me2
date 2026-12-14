@@ -30,6 +30,14 @@
   --text-support--line-height: 22px;
   --text-detail: 12px;
   --text-detail--line-height: 20px;
+
+  /* -- ANIMATIONS -- */
+
+  /* BANNER ANIMAtIONS */
+  @keyframes slide-in-right {
+    0%{transform: translateX(100%)}
+    100%{transform: translateX(0%)}
+  }
 }
 
 body {
