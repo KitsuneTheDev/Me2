@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`h-full w-full antialiased ${ibm.variable}`}
     >
-      <body className={`min-h-full relative`}>
+      <body className={`min-h-full relative overflow-x-hidden`}>
         <Header />
         <main className="pl-4">
           { children }

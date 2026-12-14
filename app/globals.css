@@ -32,11 +32,30 @@
   --text-detail--line-height: 20px;
 
   /* -- ANIMATIONS -- */
+  --animate-slide-in-right: slide-in-right 0.6s ease-out both;
+  --animate-slide-in-left: slide-in-left 0.6s ease-out both;
+  --animate-up-appear: up-appear 0.6s ease-out both;
 
   /* BANNER ANIMAtIONS */
   @keyframes slide-in-right {
     0%{transform: translateX(100%)}
     100%{transform: translateX(0%)}
+  }
+
+  @keyframes slide-in-left {
+    0%{transform: translateX(-100%)}
+    100%{transform: translateX(0%)}
+  }
+
+  @keyframes up-appear {
+    0%{
+      transform: translateY(20%);
+      opacity: 0;
+    }
+    100%{
+      transform: translateY(0%);
+      opacity: 1;
+    }
   }
 }
 
