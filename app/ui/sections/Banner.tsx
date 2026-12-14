@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 function Banner() {
     return(
         <div className="banner-main grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-4 w-full h-fit">
-            <div className="banner-left-decoration hidden md:flex md:col-start-1 md:row-start-2 md:row-span-2 flex-col items-start justify-start gap-3 pt-2">
+            <div className="banner-left-decoration hidden md:flex md:col-start-1 md:row-start-2 md:row-span-2 flex-col items-start justify-start gap-3 pt-2 motion-safe:animate-slide-in-left">
                 <div className="flex gap-2">
                     <span className="size-2 rounded-full bg-redorange" />
                     <span className="size-2 rounded-full bg-mediciblue" />
@@ -17,39 +17,39 @@ function Banner() {
                     Series 01
                 </p>
             </div>
-            <div className="banner-info col-start-1 col-end-2 row-start-1 md:col-start-2 md:col-end-3 md:row-start-2 md:row-end-4 row-span-2">
+            <div className="banner-info col-start-1 col-end-2 row-start-1 md:col-start-2 md:col-end-3 md:row-start-2 md:row-end-4 row-span-2 motion-safe:animate-up-appear">
                 <div className="info-head pb-8">
                     <h1 className="text-5xl text-redorange">Kitsu</h1>
                     <p className="text-xs font-medium text-mediciblue">Powered by Ozan Çelikkol</p>
                 </div>
                 <div className="info-body">
-                    <div className="body-github pb-2 flex gap-2 items-center text-sm">
+                    <div className="body-github pb-2 flex gap-2 items-center text-xs">
                         <FaGithub size="22" />
                         <a target='#' href='https://github.com/kitsunethedev'>kitsunethedev</a>
                     </div>
-                    <div className="body-linkedin pb-2 flex gap-2 items-center text-sm">
+                    <div className="body-linkedin pb-2 flex gap-2 items-center text-xs">
                         <FaLinkedin size="22" />
                         <a href='https://www.linkedin.com/in/ozancelikkol/' target='#'>ozancelikkol</a>
                     </div>
                     <div className="body-details">
-                        <div className="details-phone pb-2 flex gap-2 items-center text-sm">
+                        <div className="details-phone pb-2 flex gap-2 items-center text-xs">
                             <Smartphone size="22" />
                             <a href='tel:+905315220154'>(+90)5315220154</a>
                         </div>
-                        <div className="details-mail pb-2 flex gap-2 items-center text-sm">
+                        <div className="details-mail pb-2 flex gap-2 items-center text-xs">
                             <AtSign size="22" />
                             <a href='mailto:celikkolozan@gmail.com'>celikkolozan@gmail.com</a>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="banner-right-decoration row-start-1 row-span-2 md:col-start-3 md:col-end-5 md:row-start-2 md:row-span-3 animate-slide-in-right">
+            <div className="banner-right-decoration row-start-1 row-span-2 md:col-start-3 md:col-end-5 md:row-start-2 md:row-span-3 motion-safe:animate-slide-in-right aria-hidden">
                 <svg viewBox="0 0 100 44" className="w-full h-full md:block hidden" >
                     <path d="M4 4 L100 4" strokeWidth="8" strokeLinecap="round" stroke="var(--color-redorange)" />
                     <path d="M24 16 L100 16" strokeWidth="8" strokeLinecap="round" stroke="var(--color-mediciblue)" />
                     <path d="M44 28 L100 28" strokeWidth="8" strokeLinecap="round" stroke="var(--color-isabella)" />
                 </svg>
-                <svg viewBox="0 0 100 100" className="w-full h-full md:hidden block" >
+                <svg viewBox="0 0 100 100" className="w-full h-full md:hidden block motion-safe:animate-slide-in-right aria-hidden ">
                     <path d="M8 12 L100 12" strokeWidth="16" strokeLinecap="round" stroke="var(--color-redorange)" />
                     <path d="M28 40 L100 40" strokeWidth="16" strokeLinecap="round" stroke="var(--color-mediciblue)" />
                     <path d="M48 68 L100 68" strokeWidth="16" strokeLinecap="round" stroke="var(--color-isabella)" />
