@@ -57,6 +57,11 @@
       opacity: 1;
     }
   }
+
+}
+
+html{
+  scroll-padding-top: 4rem;
 }
 
 body {

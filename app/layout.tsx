@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={`min-h-full relative overflow-x-hidden`}>
         <Header />
-        <main className="pl-4">
+        <main>
           { children }
         </main>
       </body>
