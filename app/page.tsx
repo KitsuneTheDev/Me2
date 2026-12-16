@@ -1,4 +1,5 @@
 import Banner from './ui/sections/Banner';
+import Overview from './ui/sections/Overview';
 
 function Home() {
   return (
@@ -7,7 +8,7 @@ function Home() {
           <Banner />
         </section>       
         <section className="h-screen" id="overview">
-          <h2 className="text-4xl">Overview</h2>
+          <Overview />
         </section>       
         <section className="h-screen" id="projects">
           <h2 className="text-4xl">Projects</h2>  

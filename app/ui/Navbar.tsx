@@ -12,7 +12,10 @@ export default function Navbar(): React.ReactNode {
         if(sectionDOMElement === null) {
             return;
         } else {
-            sectionDOMElement.scrollIntoView();
+            sectionDOMElement.scrollIntoView({
+                behavior: 'instant',
+                block: 'start'
+            });
         }
     }, []);
 
@@ -32,7 +35,7 @@ export default function Navbar(): React.ReactNode {
     }
 
     return(
-        <nav className="h-full text-detail leading-page pt-2 pb-2">
+        <nav className="h-full text-[10px] md:text-detail leading-page">
             <ul className="h-full w-full flex justify-center items-center gap-4 md:justify-between">
                 <li>
                     <button
