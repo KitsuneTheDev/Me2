@@ -23,7 +23,7 @@ export default function Navbar(): React.ReactNode {
         scrollToSection('banner');
     }, [scrollToSection])
 
-    const handleNavigationClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const handleNavigationClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         const section: string | undefined = event?.currentTarget.dataset.sectionId;
         if(!section) {
             return;
