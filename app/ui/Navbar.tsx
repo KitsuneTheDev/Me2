@@ -13,8 +13,8 @@ export default function Navbar(): React.ReactNode {
             return;
         } else {
             sectionDOMElement.scrollIntoView({
-                behavior: 'instant',
-                block: 'start'
+                block: 'start',
+                behavior: 'smooth',
             });
         }
     }, []);
