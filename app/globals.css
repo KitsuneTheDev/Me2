@@ -64,17 +64,13 @@
       opacity: 1;
     }
   }
+
 }
 
-@utility crt {
-  position: relative;
-  overflow: hidden;
-  z-index: 10;
-  box-shadow: 
-    inset -10px 10px 10px 10px rgb(from #fff r g b / 0.1),
-    inset 10px -10px 10px 10px rgb(from #fff r g b / 0.1),
-    0 0 10px 10px var(--color-isabella);
-    text-shadow: 0 0 6px currentColor;
+@layer {
+  .trimmed {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 html{
@@ -84,10 +80,6 @@ html{
 body {
   background: var(--background);
   color: var(--foreground);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  text-box: trim-both cap alphabetic;
 }
 
 ::-webkit-scrollbar{
