@@ -3,6 +3,13 @@
 :root {
   --background: #f0ebe1;
   --foreground: #171717;
+  --bone: #f0ebe1;
+  --bone-shadow: rgb(156, 152, 127);
+  --redorange: #e81900;
+  --mediciblue: #417777;
+  --palelemon: #fff59e;
+  --isabella: #c3a55c;
+  --text: #171717;
 }
 
 @theme inline {
@@ -12,6 +19,7 @@
   --default-font-family: var(--font-ibm-plex-mono);
 
   --color-bone: #f0ebe1;
+  --color-bone-shadow: rgb(156, 152, 127);
   --color-redorange: #e81900;
   --color-mediciblue: #417777;
   --color-palelemon: #fff59e;
@@ -36,7 +44,6 @@
   --animate-slide-in-left: slide-in-left 0.6s ease-out both;
   --animate-up-appear: up-appear 0.6s ease-out both;
 
-  /* BANNER ANIMAtIONS */
   @keyframes slide-in-right {
     0%{transform: translateX(100%)}
     100%{transform: translateX(0%)}
@@ -60,6 +67,12 @@
 
 }
 
+@layer {
+  .trimmed {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
 html{
   scroll-padding-top: 4rem;
 }
@@ -80,3 +93,5 @@ body {
   background-color: #171717;
   border-radius: 1rem;
 }
+
+

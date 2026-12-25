@@ -135,7 +135,7 @@ export interface JiraSearchJqlResponse {
 
 // ───────────────────────── Sabitler ─────────────────────────
 
-const CLOUD_ID = "1324a887-45db-1bf4-1e99-ef0ff456d421";
+export const CLOUD_ID = "1324a887-45db-1bf4-1e99-ef0ff456d421";
 const API = `https://api.atlassian.com/ex/jira/${CLOUD_ID}`;
 const SITE_URL = "https://your-site.atlassian.net";
 

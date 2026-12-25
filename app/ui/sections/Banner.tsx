@@ -19,7 +19,7 @@ function Banner() {
             </div>
             <div className="banner-info col-start-1 col-end-2 row-start-1 md:col-start-2 md:col-end-3 md:row-start-2 md:row-end-4 row-span-2 motion-safe:animate-up-appear">
                 <div className="info-head pb-8">
-                    <h1 className="text-3xl text-redorange md:text-5xl">Kitsu</h1>
+                    <h1 className="text-3xl text-redorange md:text-5xl ">Kitsu</h1>
                     <p className="text-[8px] font-medium text-mediciblue md:text-xs">Powered by Ozan Çelikkol</p>
                 </div>
                 <div className="info-body text-[10px] md:text-xs">
