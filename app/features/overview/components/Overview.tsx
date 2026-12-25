@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import VFD from '@/app/components/vfd/VFD'
 
 function Overview() {
 
@@ -16,7 +15,7 @@ function Overview() {
             <div className="main-body grid grid-cols-3 grid-rows-1 min-h-100 pl-4 pt-4">
                 <div className="body-left">
                     <Suspense fallback={<p>Loading...</p>}>
-                        <VFD />
+
                     </Suspense>
                 </div>
                 <div className="body-middle"></div>

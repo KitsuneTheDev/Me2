@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Header from "@/app/ui/Header";
+import Header from "@/app/features/navigation/components/Header";
 import "./globals.css";
-import { ibm } from '@/app/ui/fonts';
+import { ibm } from '@/app/shared/utils/fonts';
 
 export const metadata: Metadata = {
   title: {

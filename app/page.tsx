@@ -1,5 +1,5 @@
-import Banner from './ui/sections/Banner';
-import Overview from './ui/sections/Overview';
+import Banner from './features/banner/components/Banner';
+import Overview from './features/overview/components/Overview';
 
 function Home() {
   return (
