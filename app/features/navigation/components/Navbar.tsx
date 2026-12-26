@@ -1,35 +1,29 @@
 'use client'
 
 import clsx from 'clsx';
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigation } from '../hooks/useNavigationActions';
+import { useActiveSections } from '../hooks/useActiveSections';
 
 export default function Navbar(): React.ReactNode {
 
-    const [activeSection, setActiveSection] = useState<string>(() => "banner");
-
-    const scrollToSection = useCallback((section: string) => {
-        const sectionDOMElement: HTMLElement | null = document.getElementById(section);
-        if(sectionDOMElement === null) {
-            return;
-        } else {
-            sectionDOMElement.scrollIntoView({
-                block: 'start',
-                behavior: 'smooth',
-            });
-        }
-    }, []);
+    const { scrollTo } = useNavigation();
+    const { activeSectionId, observeActiveSection } = useActiveSections();
 
     useEffect(() => {
-        scrollToSection('banner');
-    }, [scrollToSection])
+        const sections = document.querySelectorAll("section[id]");
+        const { observe, disconnect } = observeActiveSection();
+        sections.forEach((section) => observe(section));
+
+        return () => disconnect();
+    }, [observeActiveSection])
 
     const handleNavigationClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         const section: string | undefined = event?.currentTarget.dataset.sectionId;
         if(!section) {
             return;
         } else {
-            setActiveSection(section);
-            scrollToSection(section);
+            scrollTo(section);
         }
         
     }
@@ -43,7 +37,7 @@ export default function Navbar(): React.ReactNode {
                         className={clsx(
                             "hover:cursor-pointer",
                             {
-                                "border-b-2 border-b-text": activeSection === 'banner'
+                                "border-b-2 border-b-text": activeSectionId === 'banner'
                             }
                         )}
                         onClick={(e) => handleNavigationClick(e)}
@@ -56,7 +50,7 @@ export default function Navbar(): React.ReactNode {
                         className={clsx(
                             "hover:cursor-pointer",
                             {
-                                "border-b-2 border-b-text": activeSection === 'overview'
+                                "border-b-2 border-b-text": activeSectionId === 'overview'
                             }
                         )}
                         onClick={(e) => handleNavigationClick(e)}
@@ -69,7 +63,7 @@ export default function Navbar(): React.ReactNode {
                         className={clsx(
                             "hover:cursor-pointer",
                             {
-                                "border-b-2 border-b-text": activeSection === 'projects'
+                                "border-b-2 border-b-text": activeSectionId === 'projects'
                             }
                         )}
                         onClick={(e) => handleNavigationClick(e)}
@@ -82,7 +76,7 @@ export default function Navbar(): React.ReactNode {
                         className={clsx(
                             "hover:cursor-pointer",
                             {
-                                "border-b-2 border-b-text": activeSection === "notes"
+                                "border-b-2 border-b-text": activeSectionId === "notes"
                             }
                         )}
                         onClick={(e) => handleNavigationClick(e)}
