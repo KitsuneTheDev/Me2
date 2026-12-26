@@ -3,7 +3,7 @@ import { Suspense } from "react";
 function Overview() {
 
     return(
-        <div className="overview-main">
+        <div className="overview-main pt-5.5">
             <div className="main-head w-full flex gap-1 pl-4 items-stretch">
                 <div className="head-main">
                     <h2 className="text-2xl leading-normal md:text-3xl md:leading-4.5">Features</h2>
