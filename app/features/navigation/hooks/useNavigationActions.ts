@@ -1,18 +1,21 @@
-function scrollTo(section: string) {
-    const sectionElement = document.getElementById(section);
+import { useCallback } from "react";
 
-    if(sectionElement === null) {
-        return;
-    } else {
-        sectionElement.scrollIntoView({
-            block: 'start',
-            behavior: 'smooth',
-        });
-    }
-}
+function useNavigation() {
 
-const useNavigation = () => {
-    return {scrollTo}
+    const scrollTo = useCallback((section:string) => {
+        const sectionElement = document.getElementById(section);
+
+        if(sectionElement === null) {
+            return;
+        } else {
+            sectionElement.scrollIntoView({
+                block: 'start',
+                behavior: 'smooth',
+            });
+        }
+    }, []);
+
+    return { scrollTo }
 }
 
 export { useNavigation };

@@ -7,7 +7,7 @@ function Home() {
         <section className="h-fit" id="banner">
           <Banner />
         </section>       
-        <section className="h-screen" id="overview">
+        <section className="h-screen" id="features">
           <Overview />
         </section>       
         <section className="h-screen" id="projects">
