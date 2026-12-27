@@ -1,14 +1,25 @@
 'use client'
 
 import clsx from 'clsx';
-import { useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useNavigation } from '../hooks/useNavigationActions';
 import { useActiveSections } from '../hooks/useActiveSections';
 
 export default function Navbar(): React.ReactNode {
 
     const { scrollTo } = useNavigation();
-    const { activeSectionId, observeActiveSection } = useActiveSections();
+    const { activeSectionId, observeActiveSection, isNavigating, startNavigating, stopNavigating, navigateToSection } = useActiveSections();
+
+    const handleScrollEnd = useCallback(() => {
+        console.log("scroll end");
+        stopNavigating();
+    }, [stopNavigating])
+
+    useEffect(() => {
+        window.addEventListener('scrollend', handleScrollEnd);
+
+        return () => window.removeEventListener('scrollend', handleScrollEnd);
+    }, [handleScrollEnd]); 
 
     useEffect(() => {
         const sections = document.querySelectorAll("section[id]");
@@ -16,13 +27,15 @@ export default function Navbar(): React.ReactNode {
         sections.forEach((section) => observe(section));
 
         return () => disconnect();
-    }, [observeActiveSection])
+    }, [observeActiveSection, isNavigating]);
 
     const handleNavigationClick = (event: React.MouseEvent<HTMLButtonElement>) => {
         const section: string | undefined = event?.currentTarget.dataset.sectionId;
         if(!section) {
             return;
         } else {
+            startNavigating();
+            navigateToSection(section);
             scrollTo(section);
         }
         
@@ -50,12 +63,12 @@ export default function Navbar(): React.ReactNode {
                         className={clsx(
                             "hover:cursor-pointer",
                             {
-                                "border-b-2 border-b-text": activeSectionId === 'overview'
+                                "border-b-2 border-b-text": activeSectionId === 'features'
                             }
                         )}
                         onClick={(e) => handleNavigationClick(e)}
-                        data-section-id="overview"
-                    >Overview</button>
+                        data-section-id="features"
+                    >Features</button>
                 </li>
                 <li>
                     <button
